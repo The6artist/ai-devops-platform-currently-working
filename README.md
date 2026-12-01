@@ -4,8 +4,9 @@ A hands-on DevOps project that demonstrates how to build, test, package,
 publish, approve, and deploy a FastAPI application using Jenkins,
 Docker, GitHub, and AWS EC2.
 
-> **Project status:** CI/CD pipeline successfully completed a
-> deployment. The application health endpoint was verified successfully.
+> **Project status:** CI/CD pipeline successfully completed a deployment.
+> The application health endpoint was verified successfully.
+> Currently integrating an AI-powered agent into the CI/CD pipeline to analyse build and deployment failures, investigate logs, identify potential root causes, and recommend troubleshooting actions. 
 
 ------------------------------------------------------------------------
 
