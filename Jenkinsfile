@@ -1,10 +1,11 @@
 
 pipeline {
+
     agent {
-        docker {
-            image 'python:3.12-slim'
-            args '-u root:root -v /var/run/docker.sock:/var/run/docker.sock'
-        }
+    docker {
+        image 'python-docker-agent:latest'
+        args '-u root:root -v /var/run/docker.sock:/var/run/docker.sock'
+      }
     }
 
     options {
@@ -19,29 +20,33 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out the Python application...'
+                echo 'Checking out application source code...'
                 checkout scm
+            }
+        }
+
+        stage('Verify Tools') {
+            steps {
+                sh '''
+                    python --version
+                    docker --version
+                '''
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                sh 'python -m pip install -r requirements.txt'
+                sh '''
+                    python -m pip install --no-cache-dir -r requirements.txt
+                '''
             }
         }
 
         stage('Run Automated Tests') {
             steps {
-                sh 'python -m pytest -v'
-            }
-        }
-
-        stage('Install Docker CLI') {
-            steps {
                 sh '''
-                    apt-get update
-                    apt-get install -y docker.io
-                    docker --version
+                    python -m pip install pytest
+                    python -m pytest -v
                 '''
             }
         }
@@ -84,6 +89,7 @@ pipeline {
             options {
                 timeout(time: 30, unit: 'MINUTES')
             }
+
             steps {
                 input(
                     message: "Approve deployment of build ${BUILD_NUMBER} to EC2?",
