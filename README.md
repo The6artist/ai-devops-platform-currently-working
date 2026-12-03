@@ -1,4 +1,4 @@
-# AI-Integrated DevOps Platform -- For Vice City Game Server (Simulation)
+# jenkins-ci-cd-automation -- For Vice City Game Server (Simulation)
 
 A hands-on DevOps project that demonstrates how to build, test, package,
 publish, approve, and deploy a FastAPI application using Jenkins,
